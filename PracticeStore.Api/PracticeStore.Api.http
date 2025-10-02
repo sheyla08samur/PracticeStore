@@ -1,0 +1,6 @@
+@PracticeStore.Api_HostAddress = http://localhost:5206
+
+GET {{PracticeStore.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
