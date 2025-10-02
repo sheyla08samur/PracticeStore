@@ -1,5 +1,5 @@
 using MediatR;
 
-namespace ps.Branch;
+namespace ps.AppEntity;
 
-public sealed record CreateBranch(string Name, string Sku, decimal Price, int Stock) : IRequest<int>;
+public sealed record CreateBranch(string Name, string Niu, string Address, string Email, int City) : IRequest<int>;

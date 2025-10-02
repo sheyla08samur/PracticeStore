@@ -1,14 +1,13 @@
 using ps.Entities;
-//using ps.ValueObjects;
 
 namespace ps.Abstractions;
 
 public interface ICountryRepository
 {
-    Task<Country?> GetByIdAsync(int id, CancellationToken ct = default);
-    Task<IReadOnlyList<Country>> GetPagedAsync(int page,int size,string? q, CancellationToken ct = default);
-    Task<int> CountAsync(string? q, CancellationToken ct = default);
-    Task AddAsync(Country country, CancellationToken ct = default);
-    Task UpdateAsync(Country country, CancellationToken ct = default);
-    Task RemoveAsync(Country country, CancellationToken ct = default);
+    Task<IEnumerable<Country>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<Country?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    Task<Country> AddAsync(Country country, CancellationToken cancellationToken = default);
+    Task<Country> UpdateAsync(Country country, CancellationToken cancellationToken = default);
+    Task DeleteAsync(int id, CancellationToken cancellationToken = default);
+    Task<IEnumerable<Country>> GetByRegionIdAsync(int regionId, CancellationToken cancellationToken = default);
 }
